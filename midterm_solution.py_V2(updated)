@@ -1,0 +1,45 @@
+# Sports Event Tracker
+while True:
+    
+    
+    def main():
+        section_name = input("Enter the class section name: ")
+        coordinator_name = input("Enter the sports coordinator's name: ")
+    
+        sports_events = ["Football", "Basketball", "Cricket", "Tennis", "Volleyball"]
+        print("\nSports Events List:")
+        for index, sport in enumerate(sports_events, start=1):
+            print(f"{index}. {sport}")
+    
+        total_points = 0
+        game_results = []
+
+        for i in range(4):
+            sport_number = int(input(f"\nEnter sport number for game {i + 1} (1-5, or 0 to skip): "))
+            if sport_number == 0:
+                print("Invalid sport number, skipping this entry.")
+                break
+            if 1 <= sport_number <= 5:
+                opponent = input("Enter the opposing section name: ")
+                result = input("Enter the game result (W for win, L for loss): ").upper()
+                points = 3 if result == 'W' else 0
+                total_points += points
+                game_results.append((i + 1, sports_events[sport_number - 1], opponent, result, points))
+    
+        if total_points >= 9:
+            standing = 'GOLD CONTENDER'
+        elif total_points >= 6:
+            standing = 'SILVER PUSH'
+        else:
+            standing = 'KEEP FIGHTING!'
+
+        print("\nGame Results Board:")
+        print(f"Section Name: {section_name}")
+        print(f"Coordinator: {coordinator_name}")
+        for game in game_results:
+            print(f"Game {game[0]}: {game[1]} vs {game[2]} - Result: {game[3]} - Points Earned: {game[4]}")
+        print(f"Total Points: {total_points}")
+        print(f"Section Standing: {standing}")
+
+    if __name__ == "__main__":
+        main()
